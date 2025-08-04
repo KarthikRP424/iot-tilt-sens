@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tilt Sensor Status</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    #status {
+      font-size: 30px;
+      padding: 20px;
+      margin-top: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚨 Tilt Sensor Monitor</h1>
+  <div id="status">Checking status...</div>
+
+  <script>
+    const firebaseURL = "https://my-iot-project-87114-default-rtdb.firebaseio.com/tiltstatus/tilt.json";
+
+    function fetchTiltStatus() {
+      fetch(firebaseURL)
+        .then(response => response.json())
+        .then(data => {
+          const statusDiv = document.getElementById("status");
+          if (data === 1) {
+            statusDiv.textContent = "🔁 Tilt Detected!";
+            statusDiv.style.backgroundColor = "#ffcccc";
+            statusDiv.style.color = "#b30000";
+          } else {
+            statusDiv.textContent = "✅ No Tilt";
+            statusDiv.style.backgroundColor = "#ccffcc";
+            statusDiv.style.color = "#006600";
+          }
+        })
+        .catch(error => {
+          document.getElementById("status").textContent = "⚠️ Error fetching data!";
+          console.error(error);
+        });
+    }
+
+    // Update every 5 seconds
+    fetchTiltStatus();
+    setInterval(fetchTiltStatus, 5000);
+  </script>
+
+</body>
+</html>
